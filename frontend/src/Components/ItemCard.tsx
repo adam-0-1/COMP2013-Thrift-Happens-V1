@@ -1,21 +1,19 @@
-import type { ClothingProduct } from "../data/data";
+import type { ClothingProduct } from "../types";
 import AdjustQuantityCounter from "./AdjustQuantityCounter";
 
 interface ItemCardProps extends ClothingProduct {
-  remainQuantity: number;
+  remaining_quantity: number;
+
   handleAdjustQuantityCounter: (
     id: number,
     delta: number,
     quantity: number,
   ) => void;
-  handleAddToCheckout: (
-    id: number,
-    image: string,
-    name: string,
-    quantity: number,
-    userQuantity: number,
-    price: number,
-  ) => void;
+
+  handleAddToCheckout: (id: number, user_quantity: number) => void;
+
+  handleEditProduct: (id: number) => void;
+  handleDeleteProduct: (id: number) => void;
 }
 
 export default function ItemCard({
@@ -28,10 +26,12 @@ export default function ItemCard({
   size,
   price,
   image,
-  itemQuantity,
-  remainQuantity,
+  item_quantity,
+  remaining_quantity,
   handleAdjustQuantityCounter,
   handleAddToCheckout,
+  handleEditProduct,
+  handleDeleteProduct,
 }: ItemCardProps) {
   return (
     <div className="ItemCard">
@@ -46,32 +46,28 @@ export default function ItemCard({
         <b>Price:</b> {price.toFixed(2)}$
       </p>
       <p>
-        <b>Quantity:</b> {remainQuantity}
+        <b>Quantity:</b> {remaining_quantity}
       </p>
       <br />
       <div>
         <AdjustQuantityCounter
-          userQuantity={itemQuantity}
-          quantity={remainQuantity}
+          userQuantity={item_quantity}
+          quantity={remaining_quantity}
           id={id}
           handleAdjustQuantityCounter={handleAdjustQuantityCounter}
         />
         <br />
         <button
-          onClick={() =>
-            handleAddToCheckout(
-              id,
-              image,
-              name,
-              remainQuantity,
-              itemQuantity,
-              price,
-            )
-          }
-          disabled={remainQuantity <= 0}
+          onClick={() => handleAddToCheckout(id, item_quantity)}
+          disabled={remaining_quantity <= 0}
         >
-          {remainQuantity > 0 ? `Add to Checkout` : `Out of Stock`}
+          {remaining_quantity > 0 ? `Add to Checkout` : `Out of Stock`}
         </button>
+
+        <div className="ItemCardManagement">
+          <button onClick={() => handleEditProduct(id)}>Edit</button>
+          <button onClick={() => handleDeleteProduct(id)}>Delete</button>
+        </div>
       </div>
     </div>
   );

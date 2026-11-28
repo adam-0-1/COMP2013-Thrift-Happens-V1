@@ -3,7 +3,6 @@ import express from "express"
 import cors from "cors"
 import mongoose from "mongoose"
 import ClothingProduct from "./models/ClothingProduct"
-import type { ClothingProductInterface } from "./models/ClothingProduct"
 
 const app = express();
 app.use(cors());
@@ -35,7 +34,7 @@ app.post("/data", async (request, response) => {
         const new_product = await ClothingProduct.create({
             ...data,
             id: new_id,
-            itemQuantity: 0
+            item_quantity: 0
         });
 
         response.status(201).json(new_product);
@@ -122,7 +121,7 @@ async function start() {
         console.log("Connected to MongoDB");
 
         const port = Number(process.env.PORT) || 3000;
-        app.listen(port, () => console.log(`API listening on http://localhost:${port}`));
+        app.listen(port, () => console.log(`Listening on http://localhost:${port}`));
     } catch (error) {
         console.error("Failed connecting to MongoDB", error);
         process.exit(1);

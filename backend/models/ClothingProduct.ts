@@ -11,7 +11,7 @@ export interface ClothingProductInterface {
     size: string;
     price: number;
     quantity: number;
-    itemQuantity: number;
+    item_quantity: number;
 };
 
 const ClothingProductSchema = new Schema<ClothingProductInterface>(
@@ -26,7 +26,7 @@ const ClothingProductSchema = new Schema<ClothingProductInterface>(
         size: { type: String, required: true },
         price: { type: Number, required: true, min: 0.00 },
         quantity: { type: Number, required: true, min: 0 },
-        itemQuantity: { type: Number, default: 0 },
+        item_quantity: { type: Number, default: 0 },
     }
 );
 

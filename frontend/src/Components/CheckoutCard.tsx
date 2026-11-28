@@ -4,14 +4,14 @@ interface CheckoutCardProps {
   quantity: number;
   price: number;
   image: string;
-  userQuantity: number;
+  user_quantity: number;
   handleRemoveFromCheckout: (id: number) => void;
 }
 export default function CheckoutCard({
   id,
   name,
   price,
-  userQuantity,
+  user_quantity,
   image,
   handleRemoveFromCheckout,
 }: CheckoutCardProps) {
@@ -23,8 +23,8 @@ export default function CheckoutCard({
       </div>
       <div className="CheckoutCardBody">
         <p>Price: {price.toFixed(2)}$</p>
-        <p>Quantity: {userQuantity}</p>
-        <p>Total: {(userQuantity * price).toFixed(2)}$</p>
+        <p>Quantity: {user_quantity}</p>
+        <p>Total: {(user_quantity * price).toFixed(2)}$</p>
         <button onClick={() => handleRemoveFromCheckout(id)}>Remove</button>
       </div>
     </div>
